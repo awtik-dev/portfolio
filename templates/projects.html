@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>awtik :: projects</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='projects.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ASCII арт фон -->
+    <div id="ascii-bg"></div>
+
+    <div class="main-container">
+        <!-- Верхняя панель -->
+        <header class="topbar">
+            <div class="container">
+                <a class="logo" href="{{ url_for('home') }}">
+                    <span class="logo-bracket">[</span>awtik<span class="logo-bracket">]</span>
+                </a>
+                <nav class="terminal-nav">
+                    <a href="{{ url_for('home') }}" class="nav-link">
+                        <span class="nav-prompt">></span>home
+                    </a>
+                    <a href="{{ url_for('projects') }}" class="nav-link active">
+                        <span class="nav-prompt">></span>projects
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="projects-main">
+            <div class="container">
+                <!-- Заголовок -->
+                <div class="page-header">
+                    <div class="command-line">
+                        <span class="prompt">visitor@portfolio:~$</span>
+                        <span class="command">cd projects</span>
+                    </div>
+                    <div class="output-line">
+                        <span class="output">~/projects</span>
+                    </div>
+                    <div class="command-line">
+                        <span class="prompt">visitor@portfolio:~/projects$</span>
+                        <span class="command">ls -la</span>
+                    </div>
+                </div>
+
+                <!-- Фильтры -->
+                <div class="filters-section">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">
+                            <span class="filter-prompt">></span>all
+                        </button>
+                        <button class="filter-btn" data-filter="web">
+                            <span class="filter-prompt">></span>web
+                        </button>
+                        <button class="filter-btn" data-filter="api">
+                            <span class="filter-prompt">></span>api
+                        </button>
+                        <button class="filter-btn" data-filter="tool">
+                            <span class="filter-prompt">></span>tools
+                        </button>
+                        <button class="filter-btn" data-filter="experiment">
+                            <span class="filter-prompt">></span>experiments
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Сетка проектов -->
+                <div class="projects-grid">
+                    <!-- Проект 1 -->
+                    <div class="project-card" data-category="web">
+                        <div class="project-header">
+                            <span class="project-icon">[web]</span>
+                            <h3 class="project-title">E-commerce Platform</h3>
+                        </div>
+                        <div class="project-description">
+                            Полнофункциональная платформа для интернет-магазина с системой управления товарами, корзиной и обработкой заказов.
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">SQLite</span>
+                            <span class="tech-tag">JWT</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>source
+                            </a>
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>demo
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Проект 2 -->
+                    <div class="project-card" data-category="api">
+                        <div class="project-header">
+                            <span class="project-icon">[api]</span>
+                            <h3 class="project-title">Weather API Service</h3>
+                        </div>
+                        <div class="project-description">
+                            Масштабируемый REST API для получения данных о погоде с кэшированием и документацией Swagger.
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">FastAPI</span>
+                            <span class="tech-tag">Redis</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>source
+                            </a>
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>docs
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Проект 3 -->
+                    <div class="project-card" data-category="tool">
+                        <div class="project-header">
+                            <span class="project-icon">[tool]</span>
+                            <h3 class="project-title">Data Migration Tool</h3>
+                        </div>
+                        <div class="project-description">
+                            Инструмент для миграции данных между различными базами данных с поддержкой трансформации данных.
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">SQLAlchemy</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>source
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Проект 4 -->
+                    <div class="project-card" data-category="experiment">
+                        <div class="project-header">
+                            <span class="project-icon">[exp]</span>
+                            <h3 class="project-title">Real-time Chat App</h3>
+                        </div>
+                        <div class="project-description">
+                            Веб-приложение для общения в реальном времени с использованием WebSocket и комнатами чата.
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask-SocketIO</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">SQLite</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>source
+                            </a>
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>demo
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Проект 5 -->
+                    <div class="project-card" data-category="web">
+                        <div class="project-header">
+                            <span class="project-icon">[web]</span>
+                            <h3 class="project-title">Blog Platform</h3>
+                        </div>
+                        <div class="project-description">
+                            Платформа для ведения блога с системой управления контентом, комментариями и поиском по статьям.
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Bootstrap</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>source
+                            </a>
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>demo
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Проект 6 -->
+                    <div class="project-card" data-category="api">
+                        <div class="project-header">
+                            <span class="project-icon">[api]</span>
+                            <h3 class="project-title">Authentication Service</h3>
+                        </div>
+                        <div class="project-description">
+                            Микросервис для аутентификации и авторизации с поддержкой JWT токенов и OAuth 2.0.
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">FastAPI</span>
+                            <span class="tech-tag">JWT</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <span class="link-prompt">></span>source
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Индикатор загрузки -->
+                <div class="load-section">
+                    <div class="command-line">
+                        <span class="prompt">system@</span>
+                        <span class="output">loaded 6 projects</span>
+                    </div>
+                    <button class="load-btn" id="load-more">
+                        <span class="btn-prompt">></span>load_more
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer class="terminal-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <span class="footer-text">[system] projects database</span>
+                    <span class="footer-text">[status] operational</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='projects.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>awtik :: terminal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home_style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ASCII арт фон -->
+    <div id="ascii-bg"></div>
+
+    <div class="main-container">
+        <!-- Верхняя панель -->
+        <header class="topbar">
+            <div class="container">
+                <a class="logo" href="{{ url_for('home') }}">
+                    <span class="logo-bracket">[</span>awtik<span class="logo-bracket">]</span>
+                </a>
+                <nav class="terminal-nav">
+                    <a href="{{ url_for('home') }}" class="nav-link active">
+                        <span class="nav-prompt">></span>home
+                    </a>
+                    <a href="{{ url_for('projects') }}" class="nav-link">
+                        <span class="nav-prompt">></span>projects
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Основной терминал -->
+        <main class="terminal-main">
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="terminal-btn close"></span>
+                        <span class="terminal-btn minimize"></span>
+                        <span class="terminal-btn maximize"></span>
+                    </div>
+                    <div class="terminal-title">awtik@portfolio: ~</div>
+                </div>
+                
+                <div class="terminal-content">
+                    <!-- Приветствие -->
+                    <div class="command-block">
+                        <div class="command-line">
+                            <span class="prompt">visitor@portfolio:~$</span>
+                            <span class="command">whoami</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="output">awtik - Junior Backend Developer</span>
+                        </div>
+                    </div>
+
+                    <!-- О себе -->
+                    <div class="command-block">
+                        <div class="command-line">
+                            <span class="prompt">visitor@portfolio:~$</span>
+                            <span class="command">cat about.txt</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="output">> Специализация: Python Backend Development</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="output">> Фокус: Flask, REST API</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="output">> Статус: Открыт для сотрудничества</span>
+                        </div>
+                    </div>
+
+                    <!-- Навыки -->
+                    <div class="command-block">
+                        <div class="command-line">
+                            <span class="prompt">visitor@portfolio:~$</span>
+                            <span class="command">ls skills/</span>
+                        </div>
+                        <div class="output-line skills-output">
+                            <div class="skills-grid">
+                                <span class="skill-item">Python</span>
+                                <span class="skill-item">Flask</span>
+                                <span class="skill-item">REST API</span>
+                                <span class="skill-item">Git</span>
+                                <span class="skill-item">Linux</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Проекты -->
+                    <div class="command-block">
+                        <div class="command-line">
+                            <span class="prompt">visitor@portfolio:~$</span>
+                            <span class="command">find ./projects -name "*.py" | head -3</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="output">./projects/ecommerce/api.py</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="output">./projects/analytics/service.py</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="output">./projects/auth/microservice.py</span>
+                        </div>
+                    </div>
+
+                    <!-- Контакты -->
+                    <div class="command-block">
+                        <div class="command-line">
+                            <span class="prompt">visitor@portfolio:~$</span>
+                            <span class="command">./connect.sh</span>
+                        </div>
+                        <div class="output-line contact-output">
+                            <div class="contact-item">
+                                <span class="contact-type">Email:</span>
+                                <span class="contact-value">valeratkalenko@yandex.ru</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-type">GitHub:</span>
+                                <span class="contact-value">github.com/FeTHlS</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-type">Telegram:</span>
+                                <span class="contact-value">@valerarsdj</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Призыв к действию -->
+                    <div class="command-block">
+                        <div class="command-line">
+                            <span class="prompt">visitor@portfolio:~$</span>
+                            <span class="command">./start_project.sh</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="output">Готов обсудить ваш проект!</span>
+                        </div>
+                        <div class="action-buttons">
+                            <a href="{{ url_for('projects') }}" class="term-btn">
+                                <span class="btn-prompt">></span>view_projects
+                            </a>
+                            <a href="mailto:awtik@dev.com" class="term-btn">
+                                <span class="btn-prompt">></span>contact_me
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Курсор -->
+                    <div class="command-line">
+                        <span class="prompt">visitor@portfolio:~$</span>
+                        <span class="cursor">_</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer class="terminal-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <span class="footer-text">[system] online since 2025</span>
+                    <span class="footer-text">[status] operational</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='matrix.js') }}"></script>
+    <script src="{{ url_for('static', filename='terminal.js') }}"></script>
+</body>
+</html>
